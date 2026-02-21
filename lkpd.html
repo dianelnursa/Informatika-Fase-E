@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD Informatika - Bubble Sort</title>
+    <style>
+        /* Pengaturan agar warna latar belakang ikut tercetak */
+        * {
+            -webkit-print-color-adjust: exact !important;   /* Chrome, Safari 6-15.3, Edge */
+            color-adjust: exact !important;                 /* Firefox 48+, Safari 15.4+ */
+            print-color-adjust: exact !important;           /* Firefox 97+, Safari 15.4+ */
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0; /* Latar belakang abu saat di layar */
+        }
+
+        /* Container utama A4 */
+        .page-container {
+            max-width: 210mm; /* Lebar A4 */
+            margin: 0 auto;
+            background-color: white;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #004e92;
+            color: white;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+        }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header h2 { margin: 5px 0 0; font-size: 16px; font-weight: normal; }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            border: 2px solid #004e92;
+        }
+        .info-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .info-label { font-weight: bold; background-color: #eef6fc; width: 150px; }
+
+        /* Section Boxes */
+        .section-box {
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #555;
+        }
+        .tujuan { background-color: #e8f4fd; border-color: #2196F3; }
+        .studi-kasus { background-color: #fff3e0; border-color: #FF9800; }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .icon { margin-right: 10px; font-size: 20px; }
+
+        /* Price Tags Visual */
+        .price-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .price-tag {
+            background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+            border: 2px solid #333;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 5px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Mission Headers */
+        .mission-header {
+            padding: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 8px 8px 0 0;
+            margin-top: 20px;
+        }
+        .m1-color { background-color: #00a86b; } /* Hijau */
+        .m2-color { background-color: #f1c40f; color: black; } /* Kuning */
+        .m3-color { background-color: #c0392b; } /* Merah */
+
+        .mission-content {
+            border: 2px solid;
+            padding: 15px;
+            border-radius: 0 0 8px 8px;
+        }
+        .mc1 { border-color: #00a86b; }
+        .mc2 { border-color: #f1c40f; }
+        .mc3 { border-color: #c0392b; }
+
+        /* Table Layout for Misi 1 */
+        .sim-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .sim-table th {
+            background-color: #00a86b;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        .sim-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .fill-dots { border-bottom: 1px dotted #999; display: inline-block; width: 90%; }
+
+        /* Flowchart Area Misi 2 */
+        .flowchart-area {
+            height: 450px;
+            border: 3px dashed #f1c40f;
+            background-color: #fffae6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #999;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        .shapes-legend {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .shape { border: 1px solid black; padding: 2px 5px; font-size: 12px; }
+
+        /* Code Block Misi 3 */
+        .code-editor {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 5px solid #c0392b;
+        }
+        .line-num { color: #858585; margin-right: 10px; user-select: none; }
+        .keyword { color: #569cd6; }
+        .function { color: #dcdcaa; }
+        .comment { color: #6a9955; }
+        .error-highlight { border: 2px solid red; padding: 2px; display: inline-block; background-color: rgba(255,0,0,0.2); }
+
+        .answer-line { border-bottom: 1px solid black; width: 60%; display: inline-block; margin-left: 5px; }
+
+        /* Print specific styles */
+        @media print {
+            body { background-color: white; padding: 0; }
+            .page-container { box-shadow: none; padding: 20px; max-width: 100%; }
+            .page-break { page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+    <div class="header">
+        <h1>LEMBAR KERJA PESERTA DIDIK (LKPD)</h1>
+        <h2>Informatika Fase E (Kelas X) - Berpikir Komputasional</h2>
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <td class="info-label">Mata Pelajaran</td>
+            <td>Informatika</td>
+            <td class="info-label">Waktu</td>
+            <td>2 JP (90 Menit)</td>
+        </tr>
+        <tr>
+            <td class="info-label">Materi</td>
+            <td colspan="3">Algoritma Sorting (Bubble Sort)</td>
+        </tr>
+        <tr>
+            <td class="info-label">Nama Kelompok</td>
+            <td colspan="3" style="height: 30px;"></td>
+        </tr>
+        <tr>
+            <td class="info-label" rowspan="2">Anggota</td>
+            <td>1.</td>
+            <td>2.</td>
+        </tr>
+        <tr>
+            <td>3.</td>
+            <td>4.</td>
+        </tr>
+    </table>
+
+    <div class="section-box tujuan">
+        <div class="section-title"><span class="icon">🎯</span> Tujuan Pembelajaran</div>
+        Siswa mampu menerapkan algoritma pengurutan data (sorting) untuk menyelesaikan masalah dalam kehidupan sehari-hari secara logis menggunakan metode Bubble Sort.
+    </div>
+
+    <div class="section-box studi-kasus">
+        <div class="section-title"><span class="icon">📖</span> Studi Kasus: Kasir Minimarket yang Bingung</div>
+        <p>Sistem kasir error! Label harga barang dagangan di rak menjadi acak-acakan. Berikut tampilan di layar:</p>
+        
+        <div class="price-container">
+            <div class="price-tag">Rp 8.000</div>
+            <div class="price-tag">Rp 3.000</div>
+            <div class="price-tag">Rp 12.000</div>
+            <div class="price-tag">Rp 5.000</div>
+            <div class="price-tag">Rp 10.000</div>
+        </div>
+        
+        <p><strong>Tugas Kalian:</strong> Bantu mesin kasir menyusun harga dari <u>TERMURAH ke TERMAHAL</u>.</p>
+        <p style="background-color: #fff; padding: 5px; border-left: 3px solid orange;"><strong>⚠️ ATURAN MESIN (Bubble Sort):</strong> Mesin hanya bisa membandingkan <u>2 harga yang bersebelahan</u> dalam satu waktu!</p>
+    </div>
+
+    <div class="mission-header m1-color">
+        <span class="icon">🟢</span> MISI LEVEL 1: Simulator Manual (Unplugged)
+    </div>
+    <div class="mission-content mc1">
+        <p><strong>Instruksi:</strong> Gunakan 5 kartu/kertas. Tulis harga di atas. Jejerkan acak. Bandingkan pasangan bersebelahan. Jika KIRI > KANAN, maka TUKAR.</p>
+        
+        <p><strong>Pencatatan Putaran 1 (Pass 1):</strong></p>
+        <table class="sim-table">
+            <thead>
+                <tr>
+                    <th>Langkah Pembandingan</th>
+                    <th>Urutan Kartu Saat Ini (Tulis 5 angka)</th>
+                    <th>Apakah Ditukar? (Ya/Tidak)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">Awal</td>
+                    <td>8rb, 3rb, 12rb, 5rb, 10rb</td>
+                    <td style="text-align: center;">-</td>
+                </tr>
+                <tr>
+                    <td>1. (8rb vs 3rb)</td>
+                    <td><span class="fill-dots"></span></td>
+                    <td><span class="fill-dots"></span></td>
+                </tr>
+                <tr>
+                    <td>2. (..... vs .....)</td>
+                    <td><span class="fill-dots"></span></td>
+                    <td><span class="fill-dots"></span></td>
+                </tr>
+                <tr>
+                    <td>3. (..... vs .....)</td>
+                    <td><span class="fill-dots"></span></td>
+                    <td><span class="fill-dots"></span></td>
+                </tr>
+                <tr>
+                    <td>4. (..... vs .....)</td>
+                    <td><span class="fill-dots"></span></td>
+                    <td><span class="fill-dots"></span></td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="margin-top: 15px;"><strong>Hasil Akhir Putaran 1:</strong> [ ........ ], [ ........ ], [ ........ ], [ ........ ], [ <strong>12.000</strong> ]</p>
+        <p><em>(Cek: Jika belum urut sempurna, lanjutkan Putaran 2 di kertas terpisah!)</em></p>
+    </div>
+
+    <div class="page-break"></div> <div class="mission-header m2-color">
+        <span class="icon">🟡</span> MISI LEVEL 2: Arsitek Logika (Flowchart)
+    </div>
+    <div class="mission-content mc2">
+        <p><strong>Tugas:</strong> Jika kalian sudah paham cara penukaran di Misi 1, ubah logika tersebut menjadi bahasa visual komputer.</p>
+        <p>Buatlah Flowchart sederhana yang hanya menggambarkan proses: <strong>"Jika nilai pertama LEBIH BESAR dari nilai kedua, maka TUKAR posisinya"</strong>.</p>
+
+        <div class="shapes-legend">
+            <span class="shape" style="border-radius: 15px;">Mulai/Selesai (Oval)</span>
+            <span class="shape" style="transform: skew(-20deg);">Input/Output (Jajargenjang)</span>
+            <span class="shape" style="transform: rotate(45deg); display: inline-block; padding: 5px;">&nbsp;Keputusan (Belah Ketupat)&nbsp;</span>
+            <span class="shape">Proses (Persegi Panjang)</span>
+        </div>
+
+        <div class="flowchart-area">
+            (Gambarkan Flowchart kalian di area ini)
+        </div>
+    </div>
+
+    <div class="page-break"></div> <div class="mission-header m3-color">
+        <span class="icon">🔴</span> MISI LEVEL 3: Misi Hacker (Code Debugging)
+    </div>
+    <div class="mission-content mc3">
+        <p><strong>Instruksi:</strong> Komputer kasir ERROR! Program Python Bubble Sort sudah dibuat, tapi hasilnya malah mengurutkan dari <strong>Termahal ke Termurah (Terbalik)</strong>. Temukan kutunya (bug)!</p>
+
+        <div class="code-editor">
+            <div><span class="line-num">1</span> <span class="keyword">def</span> <span class="function">urutkan_harga</span>(arr):</div>
+            <div><span class="line-num">2</span>     n = len(arr)</div>
+            <div><span class="line-num">3</span>     <span class="comment"># Loop untuk setiap putaran (Pass)</span></div>
+            <div><span class="line-num">4</span>     <span class="keyword">for</span> i <span class="keyword">in</span> range(n):</div>
+            <div><span class="line-num">5</span>         <span class="comment"># Loop untuk membandingkan pasangan</span></div>
+            <div><span class="line-num">6</span>         <span class="keyword">for</span> j <span class="keyword">in</span> range(0, n-i-1):</div>
+            <div><span class="line-num">7</span> </div>
+            <div><span class="line-num">8</span>             <span class="comment"># --- CEK BARIS DI BAWAH INI (👇) ---</span></div>
+            <div class="error-highlight"><span class="line-num">9</span>             <span class="keyword">if</span> arr[j] < arr[j+1]:</div>
+            <div><span class="line-num">10</span> </div>
+            <div><span class="line-num">11</span>                 <span class="comment"># Proses Tukar (Swap)</span></div>
+            <div><span class="line-num">12</span>                 arr[j], arr[j+1] = arr[j+1], arr[j]</div>
+            <div><span class="line-num">13</span> </div>
+            <div><span class="line-num">14</span> harga = [8000, 3000, 12000, 5000, 10000]</div>
+            <div><span class="line-num">15</span> urutkan_harga(harga)</div>
+            <div><span class="line-num">16</span> <span class="function">print</span>(<span class="string">"Harga urut:"</span>, harga)</div>
+            <div><span class="line-num">17</span> <span class="comment"># Output saat ini: [12000, 10000, 8000, 5000, 3000] (Terbalik!)</span></div>
+        </div>
+
+        <h3>🕵️‍♂️ Laporan Analisis Hacker:</h3>
+        <p>1. Kode yang salah (bug) ada pada baris nomor: <span class="answer-line" style="width: 50px;"></span></p>
+        <p style="margin-left: 20px;">Tuliskan potongan kode yang salah tersebut:</p>
+        <p style="margin-left: 20px;"><span class="answer-line" style="width: 90%;"></span></p>
+
+        <p>2. Seharusnya kode tersebut diubah menjadi:</p>
+        <p style="margin-left: 20px;"><span class="answer-line" style="width: 90%;"></span></p>
+
+        <p>3. Alasan Logis (Mengapa perubahan itu memperbaiki masalah?):</p>
+        <p style="margin-left: 20px;"><span class="answer-line" style="width: 90%; margin-bottom: 10px;"></span></p>
+        <p style="margin-left: 20px;"><span class="answer-line" style="width: 90%; margin-bottom: 10px;"></span></p>
+    </div>
+</div>
+
+</body>
+</html>
